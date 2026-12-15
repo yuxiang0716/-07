@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='dark'] {
+  --bg-primary: #111114;
+  --bg-secondary: #18181d;
+  --bg-elevated: #222229;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a1aa;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+}
+
+[data-theme='light'] {
+  --bg-primary: #f7f7f5;
+  --bg-secondary: #ffffff;
+  --bg-elevated: #efefe9;
+  --border-subtle: rgba(0, 0, 0, 0.09);
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --accent: #d97706;
+  --accent-soft: rgba(217, 119, 6, 0.12);
+}
+
+[data-theme='sepia'] {
+  --bg-primary: #f3ead3;
+  --bg-secondary: #f9f3e3;
+  --bg-elevated: #e8dcc0;
+  --border-subtle: rgba(92, 68, 36, 0.14);
+  --text-primary: #3b2f1e;
+  --text-secondary: #745f42;
+  --accent: #b45309;
+  --accent-soft: rgba(180, 83, 9, 0.12);
+}
+
+[data-theme='midnight'] {
+  --bg-primary: #060913;
+  --bg-secondary: #0c1222;
+  --bg-elevated: #141c33;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+}
+
+/* 3D 翻頁轉場效果 */
+.page-turn-stage {
+  perspective: 1800px;
+}
+
+@keyframes pageFlipNext {
+  0% {
+    transform: rotateY(-18deg) scale(0.98);
+    opacity: 0.72;
+  }
+  100% {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pageFlipPrev {
+  0% {
+    transform: rotateY(18deg) scale(0.98);
+    opacity: 0.72;
+  }
+  100% {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-flip-next {
+  transform-origin: left center;
+  animation: pageFlipNext 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-flip-prev {
+  transform-origin: right center;
+  animation: pageFlipPrev 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 彈幕軌道動畫 */
+@keyframes danmakuSlide {
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.danmaku-item {
+  animation-name: danmakuSlide;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+/* 精緻捲軸 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.5);
+}

@@ -2,7 +2,7 @@
   "name": "MekuriFlow 漫畫閱讀器",
   "short_name": "MekuriFlow",
   "description": "純淨、模組化、外掛解耦的 PWA 漫畫閱讀器",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#141417",
   "theme_color": "#141417",
